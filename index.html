@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butter Chicken — Oppskrift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Lora:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6efe4;
+    --bg-warm: #efe5d3;
+    --ink: #2a1f1a;
+    --ink-soft: #5a4a3e;
+    --accent: #b8462c;
+    --accent-deep: #8a2d18;
+    --gold: #c9a14a;
+    --rule: rgba(42, 31, 26, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(184, 70, 44, 0.05), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(201, 161, 74, 0.08), transparent 50%);
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .top-rule {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 14, "SOFT" 50;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .top-rule .dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 10px;
+    vertical-align: middle;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-text .eyebrow {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-variation-settings: "opsz" 14, "SOFT" 100;
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 18px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-text h1 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 400;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .hero-text h1 em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 300;
+    color: var(--accent-deep);
+  }
+
+  .hero-text .lead {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 38ch;
+    margin-bottom: 28px;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .meta-row .meta {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .meta-row .meta strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 24, "SOFT" 50, "wght" 500;
+    font-size: 22px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+
+  /* ---------- IMAGE ---------- */
+  .hero-image {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow:
+      0 30px 60px -20px rgba(42, 31, 26, 0.35),
+      0 18px 36px -18px rgba(184, 70, 44, 0.25);
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.05) contrast(1.02);
+  }
+
+  .hero-image .fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 30%, #e89855 0%, #c2541d 40%, #8a2d18 90%);
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    text-align: center;
+    padding: 30px;
+  }
+
+  .hero-image .fallback::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 70% 60%, rgba(255, 220, 180, 0.4), transparent 40%),
+      radial-gradient(circle at 20% 80%, rgba(139, 45, 24, 0.6), transparent 50%);
+    mix-blend-mode: overlay;
+  }
+
+  .image-caption {
+    margin-top: 14px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-align: right;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- DIVIDER ---------- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 80px 0 48px;
+  }
+
+  .divider .line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .divider .ornament {
+    font-family: 'Fraunces', serif;
+    color: var(--accent);
+    font-size: 20px;
+    letter-spacing: 0.5em;
+  }
+
+  /* ---------- CONTENT GRID ---------- */
+  .content {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 64px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 48, "SOFT" 50, "wght" 400;
+    font-size: 36px;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+    color: var(--ink);
+    position: relative;
+  }
+
+  .section-title .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-variation-settings: "opsz" 24, "SOFT" 100, "wght" 300;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  /* ---------- INGREDIENTS ---------- */
+  .ingredients {
+    background: var(--bg-warm);
+    padding: 36px 32px;
+    border-radius: 4px;
+    position: sticky;
+    top: 32px;
+    align-self: start;
+  }
+
+  .ingredients ul {
+    list-style: none;
+  }
+
+  .ingredients li {
+    display: flex;
+    align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px dotted var(--rule);
+    font-size: 16px;
+  }
+
+  .ingredients li:last-child { border-bottom: none; }
+
+  .ingredients li .qty {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 24, "SOFT" 50, "wght" 500;
+    color: var(--accent-deep);
+    min-width: 90px;
+    flex-shrink: 0;
+    font-feature-settings: "tnum";
+  }
+
+  .ingredients li .name {
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .ingredients li .note {
+    display: block;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  /* ---------- METHOD ---------- */
+  .method ol {
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .method li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .method li:last-child { border-bottom: none; }
+
+  .method li::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 48, "SOFT" 100, "wght" 300;
+    font-style: italic;
+    font-size: 38px;
+    color: var(--accent);
+    line-height: 1;
+    padding-top: 4px;
+    font-feature-settings: "tnum";
+  }
+
+  .method li p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    padding-top: 8px;
+  }
+
+  /* ---------- TILBEHØR ---------- */
+  .sides {
+    margin-top: 80px;
+    padding: 48px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .sides .section-title {
+    color: var(--bg);
+    margin-bottom: 0;
+  }
+
+  .sides .section-title .num {
+    color: var(--gold);
+  }
+
+  .sides ul {
+    list-style: none;
+  }
+
+  .sides li {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(246, 239, 228, 0.15);
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 24, "SOFT" 50, "wght" 400;
+    font-size: 22px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .sides li:last-child { border-bottom: none; }
+
+  .sides li::before {
+    content: "—";
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .sides li em {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(246, 239, 228, 0.6);
+    margin-left: 8px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 800px) {
+    .page { padding: 20px 18px 60px; }
+
+    .top-rule { font-size: 10px; }
+    .top-rule .right { display: none; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .hero-image { aspect-ratio: 4 / 3; order: -1; }
+
+    .hero-text h1 { font-size: 56px; }
+
+    .meta-row { gap: 20px; flex-wrap: wrap; }
+
+    .divider { margin: 56px 0 36px; }
+
+    .content {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .ingredients {
+      position: static;
+      padding: 28px 22px;
+    }
+
+    .ingredients li .qty { min-width: 80px; }
+
+    .section-title { font-size: 30px; }
+
+    .method li {
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+    }
+
+    .method li::before { font-size: 30px; }
+
+    .sides {
+      grid-template-columns: 1fr;
+      padding: 32px 24px;
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .sides li { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP RULE -->
+  <div class="top-rule">
+    <span class="left">Kjøkkenet · Kveldsmat</span>
+    <span class="center"><span class="dot"></span>Indisk klassiker<span class="dot"></span></span>
+    <span class="right">Fire porsjoner</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">murgh makhani — fra Delhi til kjøkkenet</p>
+      <h1>Butter <em>Chicken</em></h1>
+      <p class="lead">Fløyelsmyk tomatsaus, smeltet smør og krydret kylling — en oppskrift som lever av tålmodighet og rikelig med smør.</p>
+
+      <div class="meta-row">
+        <div class="meta">Tid<strong>≈ 60 min</strong></div>
+        <div class="meta">Porsjoner<strong>4</strong></div>
+        <div class="meta">Vanskelighet<strong>Enkel</strong></div>
+      </div>
+    </div>
+
+    <figure class="hero-image">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Chicken_makhani.jpg"
+           alt="En bolle med butter chicken, fløyelsmyk i konsistensen, garnert med fløte og koriander"
+           onerror="this.style.display='none'; this.parentNode.querySelector('.fallback').style.display='flex';">
+      <div class="fallback">Butter Chicken</div>
+    </figure>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <span class="line"></span>
+    <span class="ornament">·  ·  ·</span>
+    <span class="line"></span>
+  </div>
+
+  <!-- CONTENT -->
+  <section class="content">
+
+    <!-- INGREDIENTS -->
+    <aside class="ingredients">
+      <h2 class="section-title"><span class="num">Del I</span>Ingredienser</h2>
+      <ul>
+        <li><span class="qty">1</span><span class="name">løk</span></li>
+        <li><span class="qty">3 fedd</span><span class="name">hvitløk</span></li>
+        <li><span class="qty">½</span><span class="name">sitron</span></li>
+        <li><span class="qty">1 boks</span><span class="name">knuste tomater</span></li>
+        <li><span class="qty">50–100 g</span><span class="name">smør<span class="note">i tillegg til stekesmør</span></span></li>
+        <li><span class="qty">600 g</span><span class="name">kylling</span></li>
+        <li><span class="qty">⅓ liter</span><span class="name">fløte<span class="note">nesten hele kartongen</span></span></li>
+        <li><span class="qty">1 ss</span><span class="name">garam masala<span class="note">smakes til</span></span></li>
+        <li><span class="qty">2 ts</span><span class="name">chilipulver<span class="note">smakes til</span></span></li>
+        <li><span class="qty">—</span><span class="name">sukker<span class="note">smakes til</span></span></li>
+      </ul>
+    </aside>
+
+    <!-- METHOD -->
+    <div class="method">
+      <h2 class="section-title"><span class="num">Del II</span>Fremgangsmåte</h2>
+      <ol>
+        <li><p>Stek løk og hvitløk i smøret i en kjele til det blir blankt.</p></li>
+        <li><p>Ha tomatene opp i kjelen.</p></li>
+        <li><p>Ha i krydder og sukker.</p></li>
+        <li><p>Juster med litt sitron (kan sløyfes).</p></li>
+        <li><p>Ha i fløten — trenger nesten hele kartongen, juster ved behov.</p></li>
+        <li><p>Kjør til en jevn masse med stavmikser.</p></li>
+        <li><p>La sausen koke i 15–20 minutter slik at den får satt seg litt.</p></li>
+        <li><p>Stek kyllingen i egen panne i to omganger. Bruk rikelig med smør og salt godt.</p></li>
+        <li><p>Hell kyllingen over i kjelen sammen med alt smøret.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TILBEHØR -->
+  <section class="sides">
+    <h2 class="section-title"><span class="num">Del III</span>Tilbehør</h2>
+    <ul>
+      <li>Basmatiris</li>
+      <li>Naan <em>med massevis av gluten</em></li>
+    </ul>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    God appetitt — og rikelig med smør.
+  </footer>
+
+</div>
+</body>
+</html>
